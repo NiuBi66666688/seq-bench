@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seq-bench · 序列分类排行榜</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>seq-bench</h1>
+    <p class="sub">小型序列分类器的离线排行榜 · 点一行看 5 折明细与长度分桶 AUROC</p>
+  </div>
+  <div class="meta" id="meta">加载中…</div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>排行榜</h2>
+      <button id="reload" type="button">刷新</button>
+    </div>
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th>#</th><th>模型</th><th>数据集</th><th>类型</th><th>seed</th>
+            <th>AUROC</th><th>AUPRC</th><th>参数量</th><th>耗时(s)</th><th>写入时间(UTC)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint" id="emptyHint" hidden>数据库里还没有 run，先执行 <code>python -m bench.run --matrix</code>。</p>
+  </section>
+
+  <section class="panel" id="detail" hidden>
+    <div class="panel-head">
+      <h2 id="detailTitle">run</h2>
+      <button id="closeDetail" type="button">收起</button>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>5 折 AUROC</h3>
+        <div id="foldBars" class="bars"></div>
+      </div>
+      <div class="card">
+        <h3>按序列长度分桶的 AUROC</h3>
+        <canvas id="bucketChart" width="560" height="280"></canvas>
+      </div>
+      <div class="card">
+        <h3>混淆矩阵（out-of-fold @ 0.5）</h3>
+        <div id="confusion" class="conf"></div>
+        <p class="hint">TP/FP/TN/FN 来自 5 折拼起来的 out-of-fold 预测。</p>
+      </div>
+    </div>
+    <pre id="detailMeta" class="mono"></pre>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

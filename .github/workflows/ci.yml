@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # The bundled UCI file is the only input; fail loudly if it is missing
+      # instead of silently benchmarking the synthetic fallback.
+      - name: bundled data is present and loads
+        run: |
+          python -c "from bench.data import load_dataset; ds = load_dataset('splice'); assert ds.kind == 'real', ds.kind; assert len(ds) == 2990, len(ds); print('splice', len(ds), ds.n_pos, ds.n_neg)"
+
+      - name: test
+        run: python -m pytest -q
